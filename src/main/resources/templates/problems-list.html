@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Problem list</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{header :: header}"></div>
+<h2>Current problems:</h2>
+
+<div th:each="p : ${problems}" class="problem-container">
+
+  <h3 th:text="${p.title}"></h3>
+
+  <p>
+    <strong>Date:</strong>
+    <span th:text="${p.publication}"></span>
+    <br>
+    <strong>Author:</strong>
+    <span th:text="${p.questioner.nick}"></span>
+  </p>
+
+  <p>
+    <strong>Problem:</strong><br>
+    <span th:text="${p.question}"></span>
+  </p>
+
+  <h4>Answers:</h4>
+
+  <ul>
+    <li th:each="i : ${p.ideas}">
+      <strong th:text="${i.originator.nick}"></strong>:
+      <span th:text="${i.answer}"></span>
+      <span>(</span>
+      <span th:text="${i.publication}"></span>
+      <span>)</span>
+    </li>
+
+    <li th:if="${#lists.isEmpty(p.ideas)}" class="no-answers">
+      Still not answered. Maybe you want to help?
+    </li>
+  </ul>
+
+  <p> <a th:href="@{'/ideas/add/' + ${p.id}}">Add answer</a> </p>
+
+</div>
+
+<a href="/problems/add">Add problem</a>
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>

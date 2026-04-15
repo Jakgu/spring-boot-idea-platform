@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>User added</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{header :: header}"></div>
+<h2>New user added</h2>
+
+<p><strong>ID:</strong> <span th:text="${user.id}"></span></p>
+<p><strong>Nickname:</strong> <span th:text="${user.nick}"></span></p>
+<p><strong>Registration date:</strong> <span th:text="${user.registration}"></span></p>
+<p><strong>Info:</strong></p>
+<p th:text="${user.info}"></p>
+
+<a href="/users/add">Add another user</a>
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>

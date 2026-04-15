@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add problem</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{header :: header}"></div>
+<h2>Add new problem</h2>
+
+<form th:action="@{/problems/add}" th:object="${problem}" method="post">
+
+  <label>Title:</label><br>
+  <input type="text" th:field="*{title}" required maxlength="200">
+  <br><br>
+
+  <label>Problem:</label><br>
+  <textarea th:field="*{question}" rows="6" required></textarea>
+  <br><br>
+
+  <button type="submit">Add problem</button>
+</form>
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>

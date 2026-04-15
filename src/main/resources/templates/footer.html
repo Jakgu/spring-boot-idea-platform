@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="footer">
+  <div class="footer-content">
+    <strong>Statistics:</strong> <br>
+    Users: <span th:text="${totalUsers}">0</span> <br>
+    All problems: <span th:text="${totalProblems}">0</span>, with <span th:text="${unansweredProblems}">0</span> unsolved
+  </div>
+</div>
+</body>
+</html>

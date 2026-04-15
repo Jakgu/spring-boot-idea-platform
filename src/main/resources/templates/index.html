@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Main</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{header :: header}"></div>
+
+<div class="main-content">
+  <h1>Welcome to the Shareidea!</h1>
+
+  <p>
+
+    Here, you can report any problems you're having or help others in need!
+
+  </p>
+</div>
+
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>

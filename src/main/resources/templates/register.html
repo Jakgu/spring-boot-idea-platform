@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div th:insert="~{header :: header}"></div>
+<h2>Register</h2>
+<div th:if="${@registrationToggleService.isEnabled()}">
+<form th:action="@{/register}" method="post">
+
+  <label>Nickname (how others will see you):<br>
+    <input type="text" name="nick" required>
+  </label><br><br>
+
+  <label>Login (used only for login):<br>
+    <input type="text" name="username" required>
+  </label><br><br>
+
+  <label>Password:<br>
+    <input type="password" name="password" required>
+  </label><br><br>
+
+  <label>About me (optional):<br>
+    <textarea name="info"></textarea>
+  </label><br><br>
+
+  <button type="submit">Register</button>
+</form>
+
+<div th:if="${error}">
+  <p style="color:red" th:text="${error}"></p>
+</div>
+</div>
+<div th:unless="${@registrationToggleService.isEnabled()}">
+  <p> Registration is currently unavailable. <br>
+  Please try again later!
+  </p>
+</div>
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>

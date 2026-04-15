@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{header :: header}"></div>
+<h2>Admin dashboard</h2>
+
+<h3>Settings: registration</h3>
+
+<form method="post" th:action="@{/admin/toggle-registration}">
+    <input type="hidden" name="enabled" th:value="${!enabled}">
+    <button type="submit"
+            th:text="${enabled ? 'Disable registration' : 'Enable registration'}"></button>
+</form>
+
+<hr>
+
+<h3>Users</h3>
+
+<table border="1" cellpadding="4">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nickname</th>
+        <th>Registration</th>
+        <th>Info</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.id}">1</td>
+        <td th:text="${u.nick}">nickname</td>
+        <td th:text="${u.registration}">date</td>
+        <td th:text="${u.info}">info</td>
+        <td th:text="${u.banned ? 'Banned' : 'Active'}"></td>
+        <td>
+            <form method="post" th:action="@{/admin/toggle-user}">
+                <input type="hidden" name="id" th:value="${u.id}">
+                <button type="submit"
+                        th:text="${u.banned ? 'Ban' : 'Unban'}"></button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>

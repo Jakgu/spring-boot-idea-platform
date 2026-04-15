@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Problem added</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{header :: header}"></div>
+<h2>Your problem has been added!</h2>
+
+<p>ID: <span th:text="${id}"></span></p>
+
+<a href="/problems/add">Add another one</a><br>
+<a href="/problems/list">Go to the problem list</a>
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>

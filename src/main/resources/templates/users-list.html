@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Users list</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{header :: header}"></div>
+<h2>Users list</h2>
+
+<table border="1" cellpadding="8">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Nickname</th>
+    <th>Registration</th>
+    <th>Info</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="u : ${users}">
+    <td th:text="${u.id}">1</td>
+    <td th:text="${u.nick}">nickname</td>
+    <td th:text="${u.registration}">date</td>
+    <td th:text="${u.info}">info</td>
+  </tr>
+  </tbody>
+</table>
+
+<br>
+<a href="/users/add">Add new user</a>
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>

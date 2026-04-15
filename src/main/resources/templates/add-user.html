@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Add user</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:insert="~{header :: header}"></div>
+<h2>Add new user</h2>
+
+<p th:if="${error}" th:text="${error}" class="error-message"></p>
+
+<form th:action="@{/users/add}" th:object="${user}" method="post">
+
+  <label>Nickname (unique):</label><br>
+  <input type="text" th:field="*{nick}" required maxlength="50"><br><br>
+
+  <label>About me:</label><br>
+  <textarea th:field="*{info}" rows="5"></textarea><br><br>
+
+  <button type="submit">Save</button>
+</form>
+<div th:insert="~{footer :: footer}"></div>
+</body>
+</html>
